@@ -1,7 +1,12 @@
 import { test, expect } from '@playwright/test';
-import { gotoMyProducts, gotoMyProductsWithParams, productsPath, skipIfNoPagination } from '../helpers/products';
+import {
+  gotoMyProducts,
+  gotoMyProductsWithParams,
+  productsPath,
+  skipIfNoPagination,
+} from '../helpers/products/product-list';
 
-test.describe('Find Products', () => {
+test.describe('My Products', () => {
   test('should open Find Products page when authenticated', async ({ page }) => {
     await gotoMyProducts(page);
 
@@ -287,7 +292,7 @@ test.describe('Find Products', () => {
     });
 
     await expect(page.getByPlaceholder('Enter keywords to search...')).toHaveValue('Nike');
-    await expect(page.getByRole('button', { name: categoryName })).toBeVisible();
+    await expect(page.getByRole('button', { name: categoryName, exact: true })).toBeVisible();
     await expect(page).toHaveURL(/search=Nike/);
     await expect(page).toHaveURL(/category=/);
     await expect(page).toHaveURL(/page=2/);
@@ -299,10 +304,17 @@ test.describe('Find Products', () => {
   test('should keep combined filters in sync in the URL', async ({ page }) => {
     await gotoMyProducts(page);
 
+    const productsOrEmpty = page
+      .locator('#product-list')
+      .locator('div')
+      .first()
+      .or(page.getByText('No Products Found'));
+
     const searchInput = page.getByPlaceholder('Enter keywords to search...');
     await searchInput.fill('Nike');
     await expect(page).toHaveURL(/search=Nike/);
     await expect(searchInput).toHaveValue('Nike');
+    await expect(productsOrEmpty).toBeVisible();
 
     await page.getByRole('button', { name: 'All Prices' }).click();
     const priceOption = page.getByRole('menuitem').nth(1);
@@ -328,12 +340,11 @@ test.describe('Find Products', () => {
     await categoryOption.click();
     await expect(page).toHaveURL(/category=/);
 
-    await expect(page.getByRole('button', { name: categoryName })).toBeVisible();
-    await expect(page.getByRole('button', { name: priceName })).toBeVisible();
-    await expect(page.getByRole('button', { name: sortName })).toBeVisible();
-    await expect(page.getByRole('button', { name: brandName })).toBeVisible();
+    await expect(page.getByRole('button', { name: priceName, exact: true })).toBeVisible();
     await expect(
-      page.locator('#product-list').locator('div').first().or(page.getByText('No Products Found'))
+      page.getByRole('button', { name: `Sort: ${sortName}`, exact: true })
     ).toBeVisible();
+    await expect(page.getByRole('button', { name: brandName, exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: categoryName, exact: true })).toBeVisible();
   });
 });

@@ -5,16 +5,15 @@ import { ShoppingCart } from 'lucide-react';
 import type { ImportProductButtonProps } from '@/interfaces/product';
 import { cn } from '@/lib/utils/shared/class-merge';
 
-export default function ImportProductButton({ className }: ImportProductButtonProps) {
+export default function ImportProductButton({ className, disabled }: ImportProductButtonProps) {
   return (
     <Button
       onClick={() => {}}
       className={cn('bg-primary hover:bg-primary/90', className)}
-      // disabled={product.stock === 0}
+      disabled={disabled}
     >
       <ShoppingCart className="mr-2 h-4 w-4" />
       Import to Shopify
-      {/* {product.stock === 0 ? "Out of Stock" : "Import to Shopify"} */}
     </Button>
   );
 }
