@@ -304,41 +304,53 @@ test.describe('My Products', () => {
   test('should keep combined filters in sync in the URL', async ({ page }) => {
     await gotoMyProducts(page);
 
+    const productsOrEmpty = page
+      .locator('#product-list')
+      .locator('div')
+      .first()
+      .or(page.getByText('No Products Found'));
+
     const searchInput = page.getByPlaceholder('Enter keywords to search...');
     await searchInput.fill('Nike');
     await expect(page).toHaveURL(/search=Nike/);
     await expect(searchInput).toHaveValue('Nike');
+    await expect(productsOrEmpty).toBeVisible();
 
     await page.getByRole('button', { name: 'All Prices' }).click();
     const priceOption = page.getByRole('menuitem').nth(1);
     const priceName = (await priceOption.innerText()).trim();
     await priceOption.click();
     await expect(page).toHaveURL(/price=/);
+    await expect(page.getByRole('button', { name: priceName })).toBeVisible();
+    await expect(productsOrEmpty).toBeVisible();
 
     await page.getByRole('button', { name: /Sort:/ }).click();
     const sortOption = page.getByRole('menuitem').nth(1);
     const sortName = (await sortOption.innerText()).trim();
     await sortOption.click();
     await expect(page).toHaveURL(/sort=/);
+    await expect(page.getByRole('button', { name: sortName })).toBeVisible();
+    await expect(productsOrEmpty).toBeVisible();
 
     await page.getByRole('button', { name: 'All Brands' }).click();
     const brandOption = page.getByRole('menuitem').nth(1);
     const brandName = (await brandOption.locator('span').last().innerText()).trim();
     await brandOption.click();
     await expect(page).toHaveURL(/brand=/);
+    await expect(page.getByRole('button', { name: brandName })).toBeVisible();
+    await expect(productsOrEmpty).toBeVisible();
 
     await page.getByRole('button', { name: 'All Categories' }).click();
     const categoryOption = page.getByRole('menuitem').nth(1);
     const categoryName = (await categoryOption.innerText()).trim();
     await categoryOption.click();
     await expect(page).toHaveURL(/category=/);
-
     await expect(page.getByRole('button', { name: categoryName })).toBeVisible();
+    await expect(productsOrEmpty).toBeVisible();
+
     await expect(page.getByRole('button', { name: priceName })).toBeVisible();
     await expect(page.getByRole('button', { name: sortName })).toBeVisible();
     await expect(page.getByRole('button', { name: brandName })).toBeVisible();
-    await expect(
-      page.locator('#product-list').locator('div').first().or(page.getByText('No Products Found'))
-    ).toBeVisible();
+    await expect(page.getByRole('button', { name: categoryName })).toBeVisible();
   });
 });
