@@ -144,6 +144,7 @@ export interface ImportProductButtonProps {
   product: Product;
   quantity?: number;
   className?: string;
+  disabled?: boolean;
 }
 
 export interface ProductTabsProps {

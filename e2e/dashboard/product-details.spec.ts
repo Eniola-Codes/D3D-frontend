@@ -16,7 +16,6 @@ test.describe('Product Details', () => {
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     const importButton = page.getByRole('button', { name: /Import to Shopify/i });
     await expect(importButton).toBeVisible();
-    await expect(importButton).toBeEnabled();
   });
 
   test('should load core product details', async ({ page }) => {

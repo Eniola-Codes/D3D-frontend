@@ -28,29 +28,40 @@ export default function ProductVariantSection({
           <h1 className="text-3xl font-bold">{title}</h1>
 
           <div className="mt-2 flex items-center gap-2">
-            <Link
-              href={website}
-              className="flex min-w-0 items-center gap-2 font-medium text-neutral-900"
-            >
-              <ProductBrandBadge brandLogo={logo} brandName={brandTitle} />
-              <span className="flex-1 truncate text-sm underline underline-offset-4">
-                {brand.title}
-              </span>
-            </Link>
-
-            <span>●</span>
-
-            <div className="flex items-center">
-              <a
-                className="flex items-center gap-1 underline underline-offset-4"
-                href={url}
-                target="_blank"
-                rel="noreferrer"
+            {website?.trim() ? (
+              <Link
+                href={website}
+                className="flex min-w-0 items-center gap-2 font-medium text-neutral-900"
               >
-                <p className="text-sm">View original product</p>
-                <ExternalLink className="h-4 w-4" />
-              </a>
-            </div>
+                <ProductBrandBadge brandLogo={logo} brandName={brandTitle} />
+                <span className="flex-1 truncate text-sm underline underline-offset-4">
+                  {brand.title}
+                </span>
+              </Link>
+            ) : (
+              <div className="flex min-w-0 items-center gap-2 font-medium text-neutral-900">
+                <ProductBrandBadge brandLogo={logo} brandName={brandTitle} />
+                <span className="flex-1 truncate text-sm">{brand.title}</span>
+              </div>
+            )}
+
+            {url?.trim() && (
+              <>
+                <span>●</span>
+
+                <div className="flex items-center">
+                  <a
+                    className="flex items-center gap-1 underline underline-offset-4"
+                    href={url}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <p className="text-sm">View original product</p>
+                    <ExternalLink className="h-4 w-4" />
+                  </a>
+                </div>
+              </>
+            )}
           </div>
 
           {price && (
@@ -96,7 +107,7 @@ export default function ProductVariantSection({
           </div>
 
           <div className="mt-4 space-y-4">
-            <ImportProductButton product={product} className="w-full" />
+            <ImportProductButton product={product} className="w-full" disabled={!inStock} />
           </div>
 
           {/* <div className="grid grid-cols-1 gap-4 border-t border-b py-4 sm:grid-cols-3">
