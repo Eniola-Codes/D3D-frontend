@@ -44,17 +44,21 @@ jobs:
         with:
           node-version: lts/*
           cache: npm
+          cache-dependency-path: frontend/package-lock.json
 
       - name: Install dependencies
+        working-directory: frontend
         run: npm ci
 
       - name: Install Playwright Browsers
+        working-directory: frontend
         run: npx playwright install --with-deps
 
       - name: Warm up backend
         run: curl -s -o /dev/null -w "%{http_code}\n" "${{ vars.NEXT_PUBLIC_API_URL }}" || true
 
       - name: Run E2E tests
+        working-directory: frontend
         run: npx playwright test
         env:
           BASE_URL: ${{ steps.deploy.outputs.production_url }}
@@ -64,5 +68,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: playwright-report-production
-          path: playwright-report/
+          path: frontend/playwright-report/
           retention-days: 14
