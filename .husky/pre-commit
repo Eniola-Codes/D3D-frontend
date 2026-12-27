@@ -1,0 +1,9 @@
+changed=$(git diff --cached --name-only)
+
+if echo "$changed" | grep -q '^backend/'; then
+  (cd backend && npx lint-staged && npm run lint && npm run build && npm run test -- --run) || exit 1
+fi
+
+if echo "$changed" | grep -q '^frontend/'; then
+  (cd frontend && npx lint-staged && npm run lint && npm run build && npm run test -- --run && npm run e2e) || exit 1
+fi

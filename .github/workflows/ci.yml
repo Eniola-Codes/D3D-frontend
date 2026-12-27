@@ -5,9 +5,12 @@ on:
   push:
 
 jobs:
-  unit-and-build:
-    environment: Preview
+  frontend:
     runs-on: ubuntu-latest
+    environment: Preview
+    defaults:
+      run:
+        working-directory: frontend
     env:
       IMAGE_HOSTNAME: ${{ vars.IMAGE_HOSTNAME }}
       NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL }}
@@ -20,6 +23,7 @@ jobs:
         with:
           node-version: lts/*
           cache: npm
+          cache-dependency-path: frontend/package-lock.json
 
       - name: Install dependencies
         run: npm ci
@@ -29,6 +33,50 @@ jobs:
 
       - name: Run unit tests
         run: npm run test -- --run
+
+      - name: Build
+        run: npm run build
+
+  backend:
+    runs-on: ubuntu-latest
+    environment: Preview
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      GOOGLE_CALLBACK_URL: ${{ vars.GOOGLE_CALLBACK_URL }}
+      APPLICATION_URL: ${{ vars.APPLICATION_URL }}
+      FRONTEND_APPLICATION_URL: ${{ vars.FRONTEND_APPLICATION_URL }}
+      RESEND_EMAIL_USER: ${{ vars.RESEND_EMAIL_USER }}
+      TEST_EMAIL: ${{ vars.TEST_EMAIL }}
+      PORT: ${{ vars.PORT }}
+      JWT_SECRET: ${{ secrets.JWT_SECRET }}
+      MONGODB_CONNECTION: ${{ secrets.MONGODB_CONNECTION }}
+      MONGODB_TEST_CONNECTION: ${{ secrets.MONGODB_TEST_CONNECTION }}
+      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      REDIS_URL: ${{ secrets.REDIS_URL }}
+      RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+      SHOPIFY_APP_CLIENT_ID: ${{ secrets.SHOPIFY_APP_CLIENT_ID }}
+      SHOPIFY_APP_CLIENT_SECRET: ${{ secrets.SHOPIFY_APP_CLIENT_SECRET }}
+      SHOPIFY_APP_ACCESS_TOKEN: ${{ secrets.SHOPIFY_APP_ACCESS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Run tests
+        run: npm run test:run
 
       - name: Build
         run: npm run build
