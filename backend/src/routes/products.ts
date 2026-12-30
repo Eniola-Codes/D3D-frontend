@@ -11,4 +11,6 @@ router.get(PRODUCTS.branches.getProducts, isAuth, productsController.getProducts
 
 router.get(PRODUCTS.branches.getProduct, isAuth, productsController.getProduct);
 
+router.delete(PRODUCTS.branches.deleteProduct, isAuth, productsController.deleteProduct);
+
 export default router;

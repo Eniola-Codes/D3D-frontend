@@ -214,6 +214,14 @@
             "description": "Returns one product by handle for the authenticated user, plus up to 8 related products that share categories.\n\nSuccess `200`:\n```json\n{\n  \"product\": {},\n  \"relatedProducts\": [],\n  \"message\": \"Products returned successfully!\"\n}\n```\n\nErrors: `401` missing, invalid or expired token, `404` product not found.",
             "url": "{{baseUrl}}/api/v1/products/acme-apparel-classic-cotton-tee"
           }
+        },
+        {
+          "name": "Delete Product",
+          "request": {
+            "method": "DELETE",
+            "description": "Deletes one product by handle for the authenticated user, and deletes all of its variants.\n\nSuccess `200`:\n```json\n{\n  \"message\": \"Product deleted successfully!\"\n}\n```\n\nErrors: `401` missing, invalid or expired token, `404` product not found.",
+            "url": "{{baseUrl}}/api/v1/products/acme-apparel-classic-cotton-tee"
+          }
         }
       ]
     },

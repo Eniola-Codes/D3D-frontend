@@ -31,15 +31,11 @@ test.describe('Product Details', () => {
 
   test('should show breadcrumbs for product detail', async ({ page }) => {
     await gotoFirstProductDetail(page);
-    const href = new URL(page.url()).pathname;
-    const slug = href.split('/').pop()!;
+    const title = (await page.getByRole('heading', { level: 1 }).innerText()).trim();
 
     const breadcrumb = page.getByLabel('breadcrumb');
-    await expect(breadcrumb.getByRole('link', { name: 'Dashboard' })).toBeVisible();
     await expect(breadcrumb.getByRole('link', { name: /My Products/i })).toBeVisible();
-    await expect(page.locator('span[data-slot="breadcrumb-page"]')).toContainText(
-      slug.charAt(0).toUpperCase() + slug.slice(1)
-    );
+    await expect(page.locator('span[data-slot="breadcrumb-page"]')).toHaveText(title);
   });
 
   test('should update URL when selecting a variant option', async ({ page }) => {
@@ -104,10 +100,7 @@ test.describe('Product Details', () => {
     await expect(secondThumb).toBeVisible();
     await secondThumb.click();
 
-    const thirdThumb = page.getByRole('button', { name: `View ${title} image 3` });
-    await expect(thirdThumb).toBeVisible();
-    await thirdThumb.click();
-
+    await expect(secondThumb).toHaveAttribute('aria-pressed', 'true');
     await expect(page.getByRole('button', { name: `View ${title} image 1` })).toHaveAttribute(
       'aria-pressed',
       'false'

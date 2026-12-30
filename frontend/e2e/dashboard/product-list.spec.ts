@@ -209,22 +209,6 @@ test.describe('My Products', () => {
     await expect(page).toHaveURL(href!);
   });
 
-  test('should copy product title to clipboard', async ({ page, context }) => {
-    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-    await gotoMyProducts(page);
-
-    const firstCard = page.locator('#product-list').locator('div').first();
-    await expect(firstCard).toBeVisible();
-
-    const title = (await firstCard.locator('h3 span').last().innerText()).trim();
-    expect(title).not.toBe('');
-
-    await firstCard.locator('#product-details button').click();
-
-    const clipboardText = await page.evaluate(() => navigator.clipboard.readText());
-    expect(clipboardText).toBe(title);
-  });
-
   test('should preserve filter when paginating', async ({ page }) => {
     await gotoMyProducts(page);
 

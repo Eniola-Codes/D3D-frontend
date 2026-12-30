@@ -29,13 +29,13 @@ export async function loginViaUI(
   await page.getByRole('button', { name: 'login' }).click();
 
   await page.locator('span[data-slot="breadcrumb-page"]').waitFor();
-  await expect(page.locator('span[data-slot="breadcrumb-page"]')).toHaveText('Dashboard');
+  await expect(page.locator('span[data-slot="breadcrumb-page"]')).toHaveText('Analytics');
   await expect(page.getByTestId('dropdown-menu-trigger')).toBeVisible();
 }
 
 export async function expectDashboard(page: Page) {
   await page.locator('span[data-slot="breadcrumb-page"]').waitFor();
-  await expect(page.locator('span[data-slot="breadcrumb-page"]')).toHaveText('Dashboard');
+  await expect(page.locator('span[data-slot="breadcrumb-page"]')).toHaveText('Analytics');
   await expect(page.getByTestId('dropdown-menu-trigger')).toBeVisible();
 }
 

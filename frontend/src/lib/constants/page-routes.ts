@@ -5,7 +5,7 @@ export const routes = {
     path: {
       base: '/dashboard',
       myProducts: '/products',
-      findProducts: '/find',
+      createProducts: '/create',
     },
     keys: {
       token: 'token',

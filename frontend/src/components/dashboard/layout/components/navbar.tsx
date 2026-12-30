@@ -30,7 +30,7 @@ import { usePathname } from 'next/navigation';
 import { getBreadcrumbLabel } from '@/lib/utils/dashboard/layout';
 import { useIsMobile } from '../hooks/use-breakpoints';
 
-export function Navbar({ user }: { user: IUser }) {
+export function Navbar({ user, breadcrumbLabel }: { user: IUser; breadcrumbLabel?: string }) {
   const initials = getUserInitials(user.name);
   const router = useRouter();
   const { logoutHandler } = useLogout();
@@ -51,16 +51,18 @@ export function Navbar({ user }: { user: IUser }) {
           <BreadcrumbList>
             {segments.map((segment, index) => {
               const { href, isLast, label } = getBreadcrumbLabel(segments, segment, index);
+              const displayLabel = isLast && breadcrumbLabel ? breadcrumbLabel : label;
 
+              if (segment === 'dashboard' && segments.length > 1) return null;
               if (isMobile && !isLast) return null;
 
               return (
                 <div key={href} className="flex items-center gap-2">
                   <BreadcrumbItem>
                     {isLast ? (
-                      <BreadcrumbPage>{label}</BreadcrumbPage>
+                      <BreadcrumbPage>{displayLabel}</BreadcrumbPage>
                     ) : (
-                      <BreadcrumbLink href={href}>{label}</BreadcrumbLink>
+                      <BreadcrumbLink href={href}>{displayLabel}</BreadcrumbLink>
                     )}
                   </BreadcrumbItem>
                   {!isLast && <BreadcrumbSeparator />}

@@ -28,7 +28,7 @@ export default function EmptyState({ hasActiveFilters = false }: { hasActiveFilt
 
         {!hasActiveFilters && (
           <Button className="bg-gray-900 py-2 text-white hover:bg-gray-800">
-            <Link href={`${routes.dashboard.path.base}${routes.dashboard.path.findProducts}`}>
+            <Link href={`${routes.dashboard.path.base}${routes.dashboard.path.createProducts}`}>
               Find Products
             </Link>
           </Button>

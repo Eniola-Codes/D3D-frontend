@@ -117,7 +117,7 @@ test('should login successfully', async ({ page }: { page: Page }) => {
       hasText: 'User authenticated successfully!',
     })
   ).toBeVisible();
-  await expect(page.getByRole('link', { name: 'd3d Enterprise' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'One-list Basic' })).toBeVisible();
   await page.getByTestId('dropdown-menu-trigger').click();
   await expect(page.locator('div[data-slot="dropdown-menu-label"] div div span').last()).toHaveText(
     email
@@ -367,7 +367,7 @@ test('should reset password successfully', async ({ page }: { page: Page }) => {
       hasText: USER_AUTHENTICATED_SUCCESSFULLY,
     })
   ).toBeVisible();
-  await expect(page.getByRole('link', { name: 'd3d Enterprise' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'One-list Basic' })).toBeVisible();
   await page.getByTestId('dropdown-menu-trigger').click();
   await expect(page.locator('div[data-slot="dropdown-menu-label"] div div span').last()).toHaveText(
     email
@@ -489,5 +489,5 @@ test('should redirect on protected routes', async ({ page }: { page: Page }) => 
   await page.goto(accountAuthUrl(routes.account.query.login));
 
   await expectDashboard(page);
-  await expect(page.getByRole('link', { name: 'd3d Enterprise' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'One-list Basic' })).toBeVisible();
 });

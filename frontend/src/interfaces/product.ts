@@ -150,3 +150,7 @@ export interface ImportProductButtonProps {
 export interface ProductTabsProps {
   product: Product;
 }
+
+export interface DeleteProductResponse {
+  message: string;
+}

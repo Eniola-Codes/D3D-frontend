@@ -11,7 +11,7 @@ export default function RelatedProducts({ products }: { products: Product[] }) {
         {products.map((item, index) => (
           <div
             key={item.id}
-            className="animate-fadeIn relative min-w-50 transition-opacity md:min-w-72"
+            className="animate-fadeIn relative w-50 shrink-0 transition-opacity md:w-72"
           >
             <Link
               href={`${routes.dashboard.path.base}${routes.dashboard.path.myProducts}/${item.handle}`}

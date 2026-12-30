@@ -2,7 +2,9 @@ import { Request, Response, NextFunction } from 'express';
 import Brand from '../models/brand';
 import Category from '../models/category';
 import Product from '../models/products';
+import Variant from '../models/variants';
 import {
+  PRODUCT_DELETED_SUCCESSFULLY,
   PRODUCT_NOT_FOUND,
   PRODUCT_UPDATED_SUCCESSFULLY,
   PRODUCTS_FETCHED_SUCCESSFULLY,
@@ -155,9 +157,7 @@ export const getProducts = async (req: Request, res: Response, next: NextFunctio
 
     const [products, count, brandIds, categoryIds] = await Promise.all([
       Product.find(filter)
-        .select(
-          'title handle featuredImage shortDescription brand priceRange options'
-        )
+        .select('title handle featuredImage shortDescription brand priceRange options')
         .populate('brand', 'handle logo title website')
         .sort(sort)
         .skip((page - 1) * PAGE_SIZE)
@@ -263,12 +263,32 @@ export const getProduct = async (req: Request, res: Response, next: NextFunction
         },
       ]);
     }
-    
+
     res.status(200).json({
       product,
       relatedProducts,
       message: PRODUCTS_FETCHED_SUCCESSFULLY,
     });
+  } catch (err: any) {
+    if (!err.statusCode) err.statusCode = 500;
+    next(err);
+  }
+};
+
+export const deleteProduct = async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const userId = (req.user as { id: string }).id;
+    const { handle } = req.params;
+    const product = await Product.findOne({ handle, user: userId });
+
+    if (!product) {
+      return res.status(404).json({ message: PRODUCT_NOT_FOUND });
+    }
+
+    await Variant.deleteMany({ product: product._id });
+    await Product.deleteOne({ _id: product._id, user: userId });
+
+    res.status(200).json({ message: PRODUCT_DELETED_SUCCESSFULLY });
   } catch (err: any) {
     if (!err.statusCode) err.statusCode = 500;
     next(err);

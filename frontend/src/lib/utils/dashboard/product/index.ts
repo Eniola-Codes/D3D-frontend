@@ -1,4 +1,7 @@
 import { routes } from '@/lib/constants/page-routes';
+import { productService } from '@/lib/services/product';
+import { toastFunc } from '@/lib/utils/shared/toasts';
+import { toastErrorHandler } from '@/lib/utils/shared/error-handler';
 
 export * from './variants';
 
@@ -62,3 +65,14 @@ export function getPaginationRange(
 
   return pages;
 }
+
+export const deleteProduct = async (handle: string) => {
+  try {
+    const response = await productService.deleteProduct(handle);
+    console.log('response', response);
+    toastFunc(response.data.message, true);
+    return true;
+  } catch (error: unknown) {
+    toastErrorHandler(error);
+  }
+};

@@ -52,6 +52,7 @@ export const INVALID_TOKEN = 'Invalid token.';
 export const PRODUCT_UPDATED_SUCCESSFULLY = 'Product updated successfully!';
 export const PRODUCTS_FETCHED_SUCCESSFULLY = 'Products returned successfully!';
 export const PRODUCT_NOT_FOUND = 'Product not found';
+export const PRODUCT_DELETED_SUCCESSFULLY = 'Product deleted successfully!';
 export const INVALID_CATEGORIES = 'Invalid categories, please try again';
 
 //VARIANT MESSAGES

@@ -4,12 +4,17 @@ export const USER = {
 };
 export const PRODUCTS = {
   base: '/api/v1/products',
-  branches: { createProduct: '/create', getProducts: '/', getProduct: '/:handle' },
+  branches: {
+    createProduct: '/create',
+    getProducts: '/',
+    getProduct: '/:handle',
+    deleteProduct: '/:handle',
+  },
 };
 export const VARIANTS = {
   base: '/api/v1/variants',
   branches: { createVariant: '/create', getVariants: '/', getVariant: '/:handle' },
- };
+};
 export const AUTH = {
   base: '/api/v1/auth',
   branches: {
