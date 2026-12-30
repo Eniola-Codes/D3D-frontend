@@ -1,32 +1,58 @@
 'use client';
 
-import { Download, FolderPlus } from 'lucide-react';
+import { useState, type MouseEvent } from 'react';
+import { CircleEllipsis, ShoppingCart, Trash2 } from 'lucide-react';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { DeleteProductDialog } from '@/components/dashboard/products/components/product-details/product-actions/delete-product-dialog';
 
-export function ProductItemActions() {
+function stopCardNavigation(event: MouseEvent) {
+  event.preventDefault();
+  event.stopPropagation();
+}
+
+export function ProductItemActions({ title, handle }: { title: string; handle: string }) {
+  const [confirmOpen, setConfirmOpen] = useState(false);
+
   return (
-    <div className="pointer-events-auto absolute right-3 bottom-3 z-10 hidden gap-2 group-hover:flex">
-      <button
-        type="button"
-        aria-label="Add to my products"
-        className="cursor-pointer rounded-full bg-white/90 p-2 text-neutral-700 shadow-sm transition hover:-translate-y-0.5 hover:scale-105 hover:bg-white hover:text-neutral-900"
-        onClick={event => {
-          event.preventDefault();
-          event.stopPropagation();
-        }}
-      >
-        <FolderPlus className="size-4" />
-      </button>
-      <button
-        type="button"
-        aria-label="Add to import list"
-        className="cursor-pointer rounded-full bg-white/90 p-2 text-neutral-700 shadow-sm transition hover:-translate-y-0.5 hover:scale-105 hover:bg-white hover:text-neutral-900"
-        onClick={event => {
-          event.preventDefault();
-          event.stopPropagation();
-        }}
-      >
-        <Download className="size-4" />
-      </button>
-    </div>
+    <>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <button
+            type="button"
+            aria-label="Product actions"
+            className="relative z-1 flex size-7 shrink-0 cursor-pointer items-center justify-center border-none outline-none"
+            onClick={stopCardNavigation}
+          >
+            <CircleEllipsis className="size-6" />
+          </button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" onClick={stopCardNavigation}>
+          <DropdownMenuItem className="cursor-pointer" onSelect={() => {}}>
+            <ShoppingCart />
+            Import to Shopify
+          </DropdownMenuItem>
+          <DropdownMenuItem
+            className="cursor-pointer"
+            variant="destructive"
+            onSelect={() => setConfirmOpen(true)}
+          >
+            <Trash2 />
+            Delete product
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+
+      <DeleteProductDialog
+        title={title}
+        handle={handle}
+        open={confirmOpen}
+        onOpenChange={setConfirmOpen}
+      />
+    </>
   );
 }

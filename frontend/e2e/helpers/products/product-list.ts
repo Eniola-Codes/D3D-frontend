@@ -7,7 +7,7 @@ export async function gotoMyProducts(page: Page) {
   await page.goto(routes.dashboard.path.base);
 
   await page.locator('span[data-slot="breadcrumb-page"]').waitFor();
-  await expect(page.locator('span[data-slot="breadcrumb-page"]')).toHaveText('Dashboard');
+  await expect(page.locator('span[data-slot="breadcrumb-page"]')).toHaveText('Analytics');
 
   await page.getByRole('link', { name: /My Products/i }).click();
 

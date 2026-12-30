@@ -3,7 +3,6 @@ import { ProductItemActions } from '../product-actions/product-item-actions';
 import { ProductBrandBadge } from '../product-actions/product-brand-badge';
 import { IBrand, IPriceRange } from '@/interfaces/product';
 import { ProductOptionCombo } from '@/interfaces/variants';
-import { ProductItemCopy } from '../product-actions/product-item-copy';
 import Image from 'next/image';
 import Link from 'next/link';
 import { shimmer, toBase64 } from '@/lib/utils/shared/image-shimmer';
@@ -50,9 +49,11 @@ export function ProductItem({
             priority={priority}
           />
         </Link>
-        <ProductItemActions />
       </div>
-      <div className="w-full border-t bg-white p-4 text-sm text-black" id="product-details">
+      <div
+        className="flex w-full flex-1 flex-col border-t bg-white p-4 text-sm text-black"
+        id="product-details"
+      >
         <div className="flex items-center justify-between gap-2">
           <h3 className="flex min-w-0 flex-1 items-center gap-2 leading-5 font-medium text-neutral-900">
             <Link href={brand.website} className="relative z-1 shrink-0 transition hover:scale-105">
@@ -60,20 +61,17 @@ export function ProductItem({
             </Link>
             <span className="flex-1 truncate">{title}</span>
           </h3>
-          <ProductItemCopy title={title} />
+          <ProductItemActions title={title} handle={handle} />
         </div>
-        <p className="text-muted-foreground mt-3 text-sm">
-          {description}{' '}
-          {options?.length ? (
-            <span className="text-black">
-              ● <span className="text-muted-foreground">{options.length} Variants</span>
-            </span>
-          ) : (
-            ''
-          )}
+        <p className="text-muted-foreground mt-3 line-clamp-3 min-h-15 text-sm leading-5">
+          {description}
         </p>
-        <div className="mt-3 flex items-center justify-between">
+        <div className="mt-auto flex items-center justify-between gap-2 pt-3">
           <p className="text-base font-semibold">From ${price?.minVariantPrice}</p>
+          <p className="text-muted-foreground shrink-0 text-sm">
+            {options?.length || 1}{' '}
+            {options?.length === 1 || !options?.length ? 'Variant' : 'Variants'}
+          </p>
         </div>
       </div>
     </div>

@@ -7,14 +7,17 @@ import { Navbar } from '@/components/dashboard/layout/components/navbar';
 import { userStore } from '@/store/user';
 import { IUser } from '@/interfaces/user';
 
-const DashboardLayout: React.FC<{ children: ReactNode }> = ({ children }) => {
+const DashboardLayout: React.FC<{ children: ReactNode; breadcrumbLabel?: string }> = ({
+  children,
+  breadcrumbLabel,
+}) => {
   const user = userStore(state => state.user) as IUser;
 
   return (
     <SidebarProvider>
       <AppSidebar user={user} />
       <SidebarInset>
-        <Navbar user={user} />
+        <Navbar user={user} breadcrumbLabel={breadcrumbLabel} />
         {children}
       </SidebarInset>
     </SidebarProvider>

@@ -11,7 +11,7 @@ import {
   SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { SidebarLinks } from './sidebar-links';
-import { SidebarStore } from './sidebar-store';
+import { SidebarConnectStore } from './sidebar-connect-store';
 import { SiDatabricks } from 'react-icons/si';
 import type { IUser } from '../../../../interfaces/user';
 import { sidebarNavData } from '@/lib/data/layout';
@@ -34,8 +34,8 @@ export function AppSidebar({ user, ...props }: AppSidebarProps) {
                   <SiDatabricks className="size-4" />
                 </div>
                 <div className="grid flex-1 text-left text-sm leading-tight">
-                  <span className="truncate font-medium">d3d</span>
-                  <span className="truncate text-xs">Enterprise</span>
+                  <span className="truncate font-medium">One-list</span>
+                  <span className="truncate text-xs">Basic</span>
                 </div>
               </Link>
             </SidebarMenuButton>
@@ -48,7 +48,7 @@ export function AppSidebar({ user, ...props }: AppSidebarProps) {
         ))}
       </SidebarContent>
       <SidebarFooter>
-        <SidebarStore user={user as IUser} />
+        <SidebarConnectStore user={user as IUser} />
       </SidebarFooter>
     </Sidebar>
   );

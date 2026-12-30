@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils/shared/class-merge';
 import type { ProductVariantSectionProps } from '@/interfaces/variants';
 import ProductImageSlider from '@/components/dashboard/products/components/product-details/product-variants/product-variant-images';
 import ProductVariantOptions from '@/components/dashboard/products/components/product-details/product-variants/product-variant-options';
-import ImportProductButton from '@/components/dashboard/products/components/product-details/product-actions/import-product-button';
+import { ProductDetailActions } from '@/components/dashboard/products/components/product-details/product-actions/product-detail-actions';
 import { ProductBrandBadge } from '../../product-listing/product-actions/product-brand-badge';
 import Link from 'next/link';
 
@@ -106,33 +106,7 @@ export default function ProductVariantSection({
             </div>
           </div>
 
-          <div className="mt-4 space-y-4">
-            <ImportProductButton product={product} className="w-full" disabled={!inStock} />
-          </div>
-
-          {/* <div className="grid grid-cols-1 gap-4 border-t border-b py-4 sm:grid-cols-3">
-            <div className="flex items-center">
-              <Truck className="text-primary mr-2 h-5 w-5" />
-              <div>
-                <p className="text-sm font-medium">Free Delivery</p>
-                <p className="text-muted-foreground text-xs">For orders over $35</p>
-              </div>
-            </div>
-            <div className="flex items-center">
-              <RotateCcw className="text-primary mr-2 h-5 w-5" />
-              <div>
-                <p className="text-sm font-medium">30-Day Returns</p>
-                <p className="text-muted-foreground text-xs">No questions asked</p>
-              </div>
-            </div>
-            <div className="flex items-center">
-              <ShieldCheck className="text-primary mr-2 h-5 w-5" />
-              <div>
-                <p className="text-sm font-medium">Secure Checkout</p>
-                <p className="text-muted-foreground text-xs">Protected payments</p>
-              </div>
-            </div>
-          </div> */}
+          <ProductDetailActions product={product} disabled={!inStock} />
         </div>
       </div>
     </div>

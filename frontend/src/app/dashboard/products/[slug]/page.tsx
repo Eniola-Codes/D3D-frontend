@@ -50,7 +50,7 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
   }
 
   return (
-    <DashboardLayout>
+    <DashboardLayout breadcrumbLabel={productResponse.product.title}>
       <div className="p-3 lg:p-5">
         <ProductVariantSection
           selection={selection}

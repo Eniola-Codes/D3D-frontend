@@ -37,7 +37,7 @@ const Account = async ({
             <div className="bg-primary text-primary-foreground flex h-8 w-8 items-center justify-center rounded-md sm:h-[36px] sm:w-[36px]">
               <SiDatabricks className="size-5 sm:size-6" />
             </div>
-            <span className="sm:text-lg">d3d</span>
+            <span className="sm:text-lg">One-list</span>
           </Link>
         </div>
         <div className="mt-8 w-full md:mt-10 2xl:m-auto 2xl:max-w-xl 2xl:-translate-y-10">

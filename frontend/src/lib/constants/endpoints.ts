@@ -16,6 +16,7 @@ export const endpoints = {
   products: {
     base: '/v1/products',
     getProducts: '/',
+    deleteProduct: '/delete-product',
   },
   variants: {
     base: '/v1/variants',

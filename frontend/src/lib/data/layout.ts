@@ -1,26 +1,32 @@
-import { BadgeCheck, Headset, Home, MessageCircleMore, Pickaxe, ShoppingCart } from 'lucide-react';
+import {
+  BadgeCheck,
+  Headset,
+  ChartNoAxesCombined,
+  MessageCircleMore,
+  PackagePlus,
+  ShoppingBag,
+} from 'lucide-react';
 import { routes } from '../constants/page-routes';
 
 export const sidebarNavData = {
   Overview: [
     {
-      name: 'Home',
+      name: 'Analytics',
       url: routes.dashboard.path.base,
-      icon: Home,
-    },
-  ],
-  discover: [
-    {
-      name: 'Find Products',
-      url: `${routes.dashboard.path.base}${routes.dashboard.path.findProducts}`,
-      icon: Pickaxe,
+      icon: ChartNoAxesCombined,
+      comingSoon: true,
     },
   ],
   myStore: [
     {
+      name: 'Create Products',
+      url: `${routes.dashboard.path.base}${routes.dashboard.path.createProducts}`,
+      icon: PackagePlus,
+    },
+    {
       name: 'My Products',
       url: `${routes.dashboard.path.base}${routes.dashboard.path.myProducts}`,
-      icon: ShoppingCart,
+      icon: ShoppingBag,
     },
   ],
 };
@@ -41,7 +47,7 @@ export const MOBILE_BREAKPOINT = 640;
 export const TABLET_BREAKPOINT = 1024;
 
 export const labelMap: Record<string, string> = {
-  dashboard: 'Dashboard',
+  dashboard: 'Analytics',
   products: 'My Products',
-  find: 'Find Products',
+  create: 'Create Products',
 };
